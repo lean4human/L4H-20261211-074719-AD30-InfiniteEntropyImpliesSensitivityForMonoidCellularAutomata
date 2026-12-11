@@ -24,6 +24,30 @@
           "value": "该猜想考察字母表为任意有限幺半群时，全移位上的无限拓扑熵是否必然带来对初始条件的敏感性。原文定理已对有限群字母表证明这一蕴含。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and dimension one is outside the table. Natural time includes zero, equality is allowed on the output separation threshold, and the unit supplies a configuration even for a singleton alphabet.",
+        "correspondence": {
+          "conclusion": "There is a single output separation scale that works for every initial configuration and every positive input radius, with an allowed natural iterate.",
+          "correspondence": "Box agreement realizes the product entourage basis and the strict dyadic metric balls. Orbit box traces identify spanning cover cardinalities with the separated-set cardinalities used in the paper.",
+          "definitions": "Section Two supplies the full shift, compatible distance, translations and finite window. Section Three supplies entropy and sensitivity. Remark Three requires preservation of the identity configuration.",
+          "hypotheses": "The dimension is at least two, the alphabet is any finite unital monoid, and the continuous global endomorphism commutes with shifts, has a finite local rule and has infinite full-shift entropy.",
+          "reviewer": "site-review--pkzUH5UQ5iaZX6wB__zTaVvhxZrBfq88YG1mJa0JJs",
+          "scope": "The conjecture covers only the infinite entropy branch. Theorem Six is a finite-group special case. The zero-entropy and finite-positive-entropy cells and the full dichotomy are separately posed.",
+          "source_statement": "On printed page thirty-one, Table Two labels the higher-dimensional monoid cell in the infinite entropy column as conjectured to be sensitive."
+        },
+        "dependencies": "Use the paper definitions on printed pages five and seven through nine, its monoid remark on page thirty and Table Two on page thirty-one. The formal target imports only Mathlib.",
+        "domains": "The lattice consists of all integer coordinate tuples in a finite number of coordinates. All configurations over the finite monoid are allowed and carry the product of the discrete alphabet uniformities.",
+        "evidence": {
+          "audit_sha256": "fb89602fefd45ee5237c575d100d89ce3df2450de4b329de4f3d7ccd431827ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd0e394a5e3ed5706dcfe40641f067c2ef6cc7d66371d8f08c0c24efd4a7ca0c"
+        },
+        "nonvacuity": "A one-coordinate shift over a monoid with two symbols has infinite full-shift entropy in dimension two. Varying a finite transverse strip independently in each successive translated column gives growing entropy bounds as the strip widens.",
+        "preparer": "site-publication-90e0d1661d570937585cf047261707980b3da353",
+        "reviewer": "site-review--pkzUH5UQ5iaZX6wB__zTaVvhxZrBfq88YG1mJa0JJs",
+        "source_sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e",
+        "target_digest": "1d8f61b8969c8bf6c7fed9ed1d615ee1f6dbd2b8e741d92bb65f9aa669ff47b4"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -37,7 +61,7 @@
         "revision": "90e0d1661d570937585cf047261707980b3da353",
         "sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d8f61b8969c8bf6c7fed9ed1d615ee1f6dbd2b8e741d92bb65f9aa669ff47b4"
     }
   }
