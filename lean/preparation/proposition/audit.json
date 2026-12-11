@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, dimension one is excluded, and the monoid unit excludes an empty alphabet while allowing a singleton.",
+      "clause": "quantified-domain",
+      "conclusion": "For each eligible map the hypothesis is infinite full-shift entropy and the requested consequence is sensitivity to initial conditions.",
+      "definitions": "Natural dimensions at least two are in bijection with the integer dimensions in the question. The finite lattice coordinate index gives all integer coordinate tuples.",
+      "dependencies": "Section Two supplies the full-shift and cellular automaton domains. Mathlib supplies finite types, monoids and function spaces.",
+      "hypotheses": "The lower dimension bound, finite alphabet and monoid structure are all present. Locality, continuity and translation commutation qualify every quantified map.",
+      "nonvacuity": "The constant unit configuration exists in every domain. The monoid full shift has eligible maps, including the identity and every lattice translation.",
+      "quantifiers": "Dimension and finite unital alphabet are universally quantified, followed by every eligible self-map of the entire full shift.",
+      "scope_and_credit": "The four paper authors state this implication in the infinite entropy cell of Table Two. The finite-group restriction is their Theorem Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton monoid remains admissible. A nontrivial left-zero semigroup alone supplies no unit and is outside the stated class.",
+      "clause": "pointwise-unital-endomorphism",
+      "conclusion": "The bundle supplies the two algebraic laws that make the global cellular automaton a unital monoid endomorphism.",
+      "definitions": "The function space has the pointwise monoid structure. The bundled monoid homomorphism preserves that structure and the configuration unit.",
+      "dependencies": "The Mathlib function-space monoid and bundled monoid homomorphism supply the product and unit laws directly.",
+      "hypotheses": "The alphabet is an arbitrary finite unital monoid. The target assumes neither commutativity nor inverses nor surjectivity of the global map.",
+      "nonvacuity": "A lattice translation preserves both the pointwise operation and the unit configuration over any finite monoid alphabet.",
+      "quantifiers": "Product preservation applies to every pair of configurations and the unit is the single constant unit configuration of the full shift.",
+      "scope_and_credit": "Remark Three on printed page thirty explicitly requires the global map to fix the identity configuration in the monoid setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty window describes a constant rule. Unit preservation then forces its output to be the unit, and its entropy is zero.",
+      "clause": "finite-local-rule",
+      "conclusion": "The function equality evaluates the global output at each site by applying the rule to the translated restriction of the input.",
+      "definitions": "A function from the finite-set subtype to the alphabet is a window pattern. Its value at an offset is read from the site plus that offset.",
+      "dependencies": "The numbered-neighbor description in Section Two is equivalent to a finite-set-indexed pattern by enumerating the distinct offsets.",
+      "hypotheses": "The finite-set type supplies finiteness without imposing a box shape or minimum radius. The equality enforces the same rule all over the lattice.",
+      "nonvacuity": "A singleton offset supports a coordinate translation and hence gives an example of the stated finite local presentation.",
+      "quantifiers": "For each eligible global map there is one finite offset set and one rule, used for every input configuration and at every lattice site.",
+      "scope_and_credit": "Section Two on printed page five gives the local rule and cites Curtis, Hedlund and Lyndon for the equivalent finite presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector induces the identity shift, and the lattice quantifier includes translations in negative directions as well.",
+      "clause": "continuity-and-translation",
+      "conclusion": "The two function-level expressions encode the two orders of composing the map and the translation and require equality pointwise.",
+      "definitions": "The translation at a site reads the original configuration at that site plus the translation vector, with the sign as printed.",
+      "dependencies": "Section Two gives the topological definition and its equivalence with a local rule. Finite local presentation thus adds no mathematical restriction.",
+      "hypotheses": "The domain and codomain carry the product of discrete topologies. The same global map is continuous, translation-commuting and locally presented.",
+      "nonvacuity": "Both identity and translations are continuous on the product topology and commute with all lattice translations.",
+      "quantifiers": "Continuity is for the global map. Translation commutation quantifies over every lattice translation and every configuration.",
+      "scope_and_credit": "This is the cellular automaton definition on printed page five, shared by the group theorem and the monoid conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal configurations have distance zero, and a first disagreement on the boundary is excluded from the corresponding strict input ball.",
+      "clause": "metric-and-product-uniformity",
+      "conclusion": "The box relations are cofinal both in the product uniformity and among positive metric scales, so the same tests govern entropy and sensitivity.",
+      "definitions": "The discrete alphabet uniformity induces the product uniformity. Agreement on each centered finite box is the strict dyadic distance relation.",
+      "dependencies": "Section Two identifies the Tychonoff distance with the prodiscrete topology and gives the box criterion. The fixed Blueprint records the uniform basis comparison.",
+      "hypotheses": "Finite coordinate windows generate the product uniformity. Every such window is contained in a centered box of some natural radius.",
+      "nonvacuity": "Every box defines a genuine entourage containing the diagonal. The constant unit gives a point even for the singleton alphabet.",
+      "quantifiers": "The metric compares any two configurations. The first differing max-norm radius is taken only when the two configurations differ.",
+      "scope_and_credit": "The metric and the max norm are from Section Two. The uniform spelling is a formal representation of the same tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one includes time zero. Equality with the dyadic distance threshold counts as separation, while spanning uses strict closeness.",
+      "clause": "infinite-full-shift-entropy",
+      "conclusion": "Taking the normalized logarithmic upper growth and then the supremum over cofinal box scales identifies Mathlib cover entropy with the displayed entropy.",
+      "definitions": "At a centered box, minimum spanning cardinality and maximum weakly separated cardinality both count the realized orbit traces.",
+      "dependencies": "Section Three and Proposition Three prove the separation and trace correspondence. The fixed Blueprint explains the spanning count for Mathlib cover entropy.",
+      "hypotheses": "The entropy is for the entire full shift and only its infinite value is assumed. The target does not require finite positive entropy to be impossible.",
+      "nonvacuity": "Each finite box and finite positive time gives finitely many traces over a finite nonempty alphabet. Their growth rates can be unbounded as box radius grows.",
+      "quantifiers": "At each positive scale the orbit window uses times zero through one less than its positive length. The time upper limit comes before the fine-scale limit.",
+      "scope_and_credit": "The infinite entropy column supplies precisely this antecedent. The OR result about the full dichotomy has entropy zero and gives no implication about this column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Output distance equal to the threshold suffices. Time zero is allowed, although inputs can be chosen small enough to rule out immediate separation.",
+      "clause": "sensitivity-consequence",
+      "conclusion": "For each starting point and each input entourage the target finds a perturbation inside the entourage whose forward pair exits the single output entourage.",
+      "definitions": "At dyadic scales, input entourage membership is strict metric closeness and output nonmembership is separation by at least the chosen scale.",
+      "dependencies": "Section Three on printed page eight gives exactly these metric quantifiers. Cofinal metric entourages and the Mathlib iterate notation implement them.",
+      "hypotheses": "Forward iterates range over natural time including zero. Both initial and perturbed configurations range over the full shift.",
+      "nonvacuity": "The full shift is nonempty and every input entourage contains its diagonal. A diagonal pair cannot witness separation because every output entourage contains its diagonal.",
+      "quantifiers": "One output separation scale precedes every initial configuration and every input scale. The perturbed configuration and time can depend on those inputs.",
+      "scope_and_credit": "Sensitivity is the authors’ stated conclusion in the infinite entropy monoid cell. The finite group theorem establishes only the corresponding special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd0e394a5e3ed5706dcfe40641f067c2ef6cc7d66371d8f08c0c24efd4a7ca0c",
+  "repository": "lean4human/L4H-20261211-074719-AD30-InfiniteEntropyImpliesSensitivityForMonoidCellularAutomata",
+  "reviewer_operation": "site-review--pkzUH5UQ5iaZX6wB__zTaVvhxZrBfq88YG1mJa0JJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading and the infinite entropy cell of the monoid row of Table Two supply the entire implication and dimension range. Section Two and Remark Three fix the full shift, finite local rule, translations, continuity and unit-preserving monoid structure. Section Three gives the entropy and sensitivity definitions. Cofinal centered box agreement preserves the strict input and weak output inequalities. At each box scale the same traces count both minimum spanning covers and maximum separated sets. This accounts for each source obligation without adding a converse, imposing the full dichotomy, or narrowing the alphabets to groups.",
+  "source_digest": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e",
+  "target_id": "proposition"
+}
