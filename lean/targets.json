@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-074719-AD30-InfiniteEntropyImpliesSensitivityForMonoidCellularAutomata",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer dimension $D\\ge 2$, every finite monoid $A$, and every cellular automaton $F$ over $A$ on the full shift, does $H(F)=+\\infty$ imply that $F$ is sensitive to initial conditions?\n\nSensitivity means that a single separation scale works for every initial configuration and every input neighborhood. With the distance $d$ below, the condition is\n$$\n\\exists \\varepsilon>0\\ \\forall x\\in X\\ \\forall\\eta>0\\ \\exists y\\in X\\ \\exists k\\in\\mathbb N:\n\\quad d(x,y)<\\eta \\ \\land\\ d(F^k(x),F^k(y))\\ge\\varepsilon.\n$$",
+          "title": "Does infinite entropy imply sensitivity for finite monoid cellular automata?",
+          "value": "The conjecture tests whether infinite topological entropy on the full shift forces sensitivity when the alphabet is an arbitrary finite monoid. The finite group theorem establishes the implication for group alphabets."
+        },
+        "zh": {
+          "statement": "对每个整数维数 $D\\ge 2$、每个有限幺半群 $A$，以及全移位上每个以 $A$ 为字母表的幺半群元胞自动机 $F$，若 $H(F)=+\\infty$，则 $F$ 是否必对初始条件敏感？\n\n敏感性要求同一个分离尺度适用于每个初始配置及其每个输入邻域。用下文的距离 $d$ 表示，该条件为\n$$\n\\exists \\varepsilon>0\\ \\forall x\\in X\\ \\forall\\eta>0\\ \\exists y\\in X\\ \\exists k\\in\\mathbb N:\n\\quad d(x,y)<\\eta \\ \\land\\ d(F^k(x),F^k(y))\\ge\\varepsilon.\n$$",
+          "title": "无限拓扑熵的有限幺半群元胞自动机必对初始条件敏感吗？",
+          "value": "该猜想考察字母表为任意有限幺半群时，全移位上的无限拓扑熵是否必然带来对初始条件的敏感性。原文定理已对有限群字母表证明这一蕴含。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Jarkko Kari",
+          "Luciano Margara"
+        ],
+        "locator": "Table Two, monoid row, infinite entropy column, printed page thirty-one.",
+        "path": "README.md",
+        "prior_credit": "Castronuovo, Dennunzio, Kari and Margara state this conjecture in Table Two and establish the finite group case in Theorem Six.",
+        "revision": "90e0d1661d570937585cf047261707980b3da353",
+        "sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e"
+      },
+      "state": "preparing",
+      "target_digest": "1d8f61b8969c8bf6c7fed9ed1d615ee1f6dbd2b8e741d92bb65f9aa669ff47b4"
+    }
+  }
 }
