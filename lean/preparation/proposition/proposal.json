@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer dimension $D\\ge 2$, every finite monoid $A$, and every cellular automaton $F$ over $A$ on the full shift, does $H(F)=+\\infty$ imply that $F$ is sensitive to initial conditions?",
+      "id": "quantified-domain",
+      "lean_fragment": "  ∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],\n    letI : UniformSpace A := ⊥\n    let L := Fin D → ℤ\n    let X := L → A\n    ∀ F : X →* X,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It preserves the monoid operation, so $F(xy)=F(x)F(y)$ for all $x,y\\in X$, and preserves the identity, so $F(\\mathbf 1)=\\mathbf 1$.",
+      "id": "pointwise-unital-endomorphism",
+      "lean_fragment": "    let L := Fin D → ℤ\n    let X := L → A\n    ∀ F : X →* X,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has a finite neighborhood $W\\subseteq\\mathbb Z^D$ and a local rule $f:A^W\\to A$ with $F(x)_z=f((x_{z+w})_{w\\in W})$.",
+      "id": "finite-local-rule",
+      "lean_fragment": "      (∃ (W : Finset L) (rule : (W → A) → A),\n        (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $F:X\\to X$ is continuous and commutes with every translation $\\sigma^u(x)_z=x_{z+u}$ for $u,z\\in\\mathbb Z^D$.",
+      "id": "continuity-and-translation",
+      "lean_fragment": "      Continuous (F : X → X) →\n      (∀ (u : L) (x : X), F (fun z => x (z + u)) = fun z => F x (z + u)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct configurations, set $d(x,y)=2^{-\\min\\{\\|z\\|_\\infty:x_z\\ne y_z\\}}$ and put $d(x,x)=0$.",
+      "id": "metric-and-product-uniformity",
+      "lean_fragment": "    letI : UniformSpace A := ⊥\n    let L := Fin D → ℤ\n    let X := L → A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$ and $\\varepsilon>0$, let $s_F(n,\\varepsilon)$ be the largest cardinality of a subset of $X$ for which every pair of distinct elements $x,y$ satisfies $\\max_{0\\le j<n} d(F^j(x),F^j(y))\\ge\\varepsilon$. The topological entropy of $F$ on the full shift is\n$$\nH(F)=\\lim_{\\varepsilon\\to 0^+}\\limsup_{n\\to\\infty}\n\\frac{1}{n}\\log s_F(n,\\varepsilon).\n$$",
+      "id": "infinite-full-shift-entropy",
+      "lean_fragment": "      Dynamics.coverEntropy (F : X → X) univ = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sensitivity means that a single separation scale works for every initial configuration and every input neighborhood. With the distance $d$ below, the condition is\n$$\n\\exists \\varepsilon>0\\ \\forall x\\in X\\ \\forall\\eta>0\\ \\exists y\\in X\\ \\exists k\\in\\mathbb N:\n\\quad d(x,y)<\\eta \\ \\land\\ d(F^k(x),F^k(y))\\ge\\varepsilon.\n$$",
+      "id": "sensitivity-consequence",
+      "lean_fragment": "      ∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n        (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90e0d1661d570937585cf047261707980b3da353",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses this implication on the entire shift. It uses a global unital monoid endomorphism, cover entropy and a single separation entourage that works for every initial configuration.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari and Luciano Margara state the monoid conjecture in the infinite entropy column of Table Two. They prove the finite group case in Theorem Six.",
+      "motivation": "The authors ask whether, in dimension at least two, infinite topological entropy forces sensitivity when the alphabet keeps an associative multiplication and a unit but may lack inverses.",
+      "statement": "For every integer dimension $D\\ge 2$, every finite monoid $A$, and every cellular automaton $F$ over $A$ on the full shift, does $H(F)=+\\infty$ imply that $F$ is sensitive to initial conditions?\n\nSensitivity means that a single separation scale works for every initial configuration and every input neighborhood. With the distance $d$ below, the condition is\n$$\n\\exists \\varepsilon>0\\ \\forall x\\in X\\ \\forall\\eta>0\\ \\exists y\\in X\\ \\exists k\\in\\mathbb N:\n\\quad d(x,y)<\\eta \\ \\land\\ d(F^k(x),F^k(y))\\ge\\varepsilon.\n$$",
+      "title": "Does infinite entropy imply sensitivity for finite monoid cellular automata?"
+    },
+    "zh": {
+      "contribution": "Lean 目标在整个全移位上表述这一蕴含。它要求整体映射是保单位元的幺半群自同态，以覆盖熵表达拓扑熵，并用同一个分离尺度检验所有初始配置。",
+      "credit": "尼科洛·卡斯特罗努沃、阿尔贝托·登农齐奥、亚尔科·卡里和卢恰诺·马尔加拉在表二的无限熵列提出这项幺半群猜想，并在定理六证明有限群情形。",
+      "motivation": "作者追问，在维数至少为二时，若字母表保留结合乘法和单位元、但元素可以没有逆元，是否仍能由无限拓扑熵推出初值敏感性。",
+      "statement": "对每个整数维数 $D\\ge 2$、每个有限幺半群 $A$，以及全移位上每个以 $A$ 为字母表的幺半群元胞自动机 $F$，若 $H(F)=+\\infty$，则 $F$ 是否必对初始条件敏感？\n\n敏感性要求同一个分离尺度适用于每个初始配置及其每个输入邻域。用下文的距离 $d$ 表示，该条件为\n$$\n\\exists \\varepsilon>0\\ \\forall x\\in X\\ \\forall\\eta>0\\ \\exists y\\in X\\ \\exists k\\in\\mathbb N:\n\\quad d(x,y)<\\eta \\ \\land\\ d(F^k(x),F^k(y))\\ge\\varepsilon.\n$$",
+      "title": "无限拓扑熵的有限幺半群元胞自动机必对初始条件敏感吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074719-AD30-InfiniteEntropyImpliesSensitivityForMonoidCellularAutomata",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and dimension one is outside the table. Natural time includes zero, equality is allowed on the output separation threshold, and the unit supplies a configuration even for a singleton alphabet.",
+    "correspondence": {
+      "conclusion": "There is a single output separation scale that works for every initial configuration and every positive input radius, with an allowed natural iterate.",
+      "correspondence": "Box agreement realizes the product entourage basis and the strict dyadic metric balls. Orbit box traces identify spanning cover cardinalities with the separated-set cardinalities used in the paper.",
+      "definitions": "Section Two supplies the full shift, compatible distance, translations and finite window. Section Three supplies entropy and sensitivity. Remark Three requires preservation of the identity configuration.",
+      "hypotheses": "The dimension is at least two, the alphabet is any finite unital monoid, and the continuous global endomorphism commutes with shifts, has a finite local rule and has infinite full-shift entropy.",
+      "reviewer": "site-review--pkzUH5UQ5iaZX6wB__zTaVvhxZrBfq88YG1mJa0JJs",
+      "scope": "The conjecture covers only the infinite entropy branch. Theorem Six is a finite-group special case. The zero-entropy and finite-positive-entropy cells and the full dichotomy are separately posed.",
+      "source_statement": "On printed page thirty-one, Table Two labels the higher-dimensional monoid cell in the infinite entropy column as conjectured to be sensitive."
+    },
+    "dependencies": "Use the paper definitions on printed pages five and seven through nine, its monoid remark on page thirty and Table Two on page thirty-one. The formal target imports only Mathlib.",
+    "domains": "The lattice consists of all integer coordinate tuples in a finite number of coordinates. All configurations over the finite monoid are allowed and carry the product of the discrete alphabet uniformities.",
+    "nonvacuity": "A one-coordinate shift over a monoid with two symbols has infinite full-shift entropy in dimension two. Varying a finite transverse strip independently in each successive translated column gives growing entropy bounds as the strip widens.",
+    "preparer": "site-publication-90e0d1661d570937585cf047261707980b3da353",
+    "reviewer": "site-review--pkzUH5UQ5iaZX6wB__zTaVvhxZrBfq88YG1mJa0JJs",
+    "source_sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e",
+    "target_digest": "1d8f61b8969c8bf6c7fed9ed1d615ee1f6dbd2b8e741d92bb65f9aa669ff47b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Jarkko Kari",
+      "Luciano Margara"
+    ],
+    "locator": "Table Two, monoid row, infinite entropy column, printed page thirty-one.",
+    "path": "README.md",
+    "prior_credit": "Castronuovo, Dennunzio, Kari and Margara state this conjecture in Table Two and establish the finite group case in Theorem Six.",
+    "revision": "90e0d1661d570937585cf047261707980b3da353",
+    "sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e"
+  },
+  "source_digest": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e",
+  "sources": {
+    "README.md": {
+      "sha256": "0a3e1d613e3a695474c566eaa15c2f56921de2bf3a7eb2c0b7a8854e641c015e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Function Set\nopen scoped Topology Uniformity SetRel\n\ndef wishpool_target_prop : Prop :=\n  ∀ (D : ℕ), 2 ≤ D → ∀ (A : Type) [Fintype A] [Monoid A],\n    letI : UniformSpace A := ⊥\n    let L := Fin D → ℤ\n    let X := L → A\n    ∀ F : X →* X,\n      (∃ (W : Finset L) (rule : (W → A) → A),\n        (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n      Continuous (F : X → X) →\n      (∀ (u : L) (x : X), F (fun z => x (z + u)) = fun z => F x (z + u)) →\n      Dynamics.coverEntropy (F : X → X) univ = ⊤ →\n      ∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n        (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U\n",
+    "state": "preparing",
+    "target_digest": "1d8f61b8969c8bf6c7fed9ed1d615ee1f6dbd2b8e741d92bb65f9aa669ff47b4"
+  },
+  "target_id": "proposition"
+}
